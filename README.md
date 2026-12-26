@@ -252,13 +252,9 @@ These results alone do not establish performance for other languages, three-lang
 
 ### OMRID Source Code
 
-The OMRID source code is released under the MIT License. See the [LICENSE](LICENSE) file for details.
+The OMRID source code is provided under the MIT License. Third-party components may be subject to their own licenses.
 
-### Third-Party Code
-
-Parts of `supertonic_tts.py` are similar to the official Supertonic Python example. The Supertonic example code is released under the MIT License, separately from the Supertonic model.
-
-For the source and license notice, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+See the [LICENSE](LICENSE) file for the OMRID license.
 
 ### Models
 
@@ -519,13 +515,9 @@ CER은 음성 인식 오류를 나타내며 낮을수록 좋습니다. LaBSE는 
 
 ### OMRID 소스 코드
 
-OMRID 소스 코드는 MIT 라이선스로 공개합니다. 자세한 내용은 [LICENSE](LICENSE) 파일을 참고하세요.
+OMRID 소스 코드는 MIT 라이선스로 제공합니다. 외부 구성요소에는 각각의 라이선스가 적용될 수 있습니다.
 
-### 외부 코드
-
-`supertonic_tts.py`의 일부는 Supertonic 공식 Python 예제와 유사합니다. Supertonic 예제 코드는 모델과 별도로 MIT 라이선스로 제공됩니다.
-
-출처와 라이선스 표시는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참고하세요.
+OMRID 라이선스는 [LICENSE](LICENSE) 파일을 참고하세요.
 
 ### 사용 모델
 
