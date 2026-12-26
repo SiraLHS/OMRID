@@ -1,4 +1,6 @@
-<img src="images/OMRID_logo.png" alt="OMRID logo" width="350">
+<p align="center">
+  <img src="images/OMRID_logo.png" alt="OMRID logo" width="350">
+</p>
 
 # Offline Multilingual Response & Interpretation Device
 **A Capstone Design Project**
