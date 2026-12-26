@@ -533,7 +533,7 @@ OMRID 소스 코드는 MIT 라이선스로 공개합니다. 자세한 내용은 
 
 - [Silero VAD](https://github.com/snakers4/silero-vad) — MIT 라이선스
 - [Cohere Transcribe 2.0 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) — Apache License 2.0
-- Gemma 4 E2B — Apache License 2.0
+- [Gemma 4 E2B](https://huggingface.co/lmstudio-community/gemma-4-E2B-it-GGUF) — Apache License 2.0
 - [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) — [OpenRAIL-M 라이선스](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)
 
 각 모델을 사용하기 전에 해당 라이선스와 사용 조건을 확인하세요.
