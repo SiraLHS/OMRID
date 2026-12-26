@@ -10,12 +10,12 @@
 Cohere Transcribe 2.0 Nano converts speech into text and supports 14 languages.  
 (Cohere Transcribe 2.0 Nano는 음성을 텍스트로 변환하며, 14개 언어를 지원합니다.)
 
-🔗 **Model source / 모델 출처**  
+🔗 **Model source(모델 출처)**  
 [CohereLabs/cohere-transcribe-2.0-nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)
 
 ---
 
-## 📥 Download / 다운로드
+## 📥 Download(다운로드)
 
 Run the following commands from the **OMRID project root**.  
 (다음 명령어는 **OMRID 프로젝트 최상위 폴더**에서 실행하세요.)
