@@ -147,6 +147,7 @@ python -m pip install \
   sounddevice==0.5.6 \
   onnxruntime==1.31.1 \
   silero-vad==6.2.3 \
+  pybind11 \
   torch==2.15.0 \
   transformers==5.27.0 \
   accelerate==1.16.0 \
@@ -160,6 +161,8 @@ Follow the README instructions in each model folder to download the models:
 - Cohere Transcribe 2.0 Nano: `models/cohere-transcribe-2.0-nano/`
 - Gemma 4 E2B: `models/gemma-4-E2B-it-qat-q4_0-gguf/`
 - Supertonic 3: `models/supertonic-3/`
+
+For Silero VAD (Linux / Raspberry Pi), run `bash build.sh` once in the project directory to compile `silero_vad.cpp`. It downloads the ONNX Runtime C++ libraries into `~/.cache/omrid-ort/` during the first build. (On Windows, `build.sh` is not required.)
 
 ### 5. Check the Microphone and Speaker
 
@@ -446,6 +449,7 @@ python -m pip install \
   sounddevice==0.5.6 \
   onnxruntime==1.31.1 \
   silero-vad==6.2.3 \
+  pybind11 \
   torch==2.15.0 \
   transformers==5.27.0 \
   accelerate==1.16.0 \
@@ -459,6 +463,8 @@ python -m pip install \
 - Cohere Transcribe 2.0 Nano: `models/cohere-transcribe-2.0-nano/`
 - Gemma 4 E2B: `models/gemma-4-E2B-it-qat-q4_0-gguf/`
 - Supertonic 3: `models/supertonic-3/`
+
+Silero VAD는 Linux/Raspberry Pi 환경에서 프로젝트 폴더 내 `bash build.sh`를 1회 실행해 `silero_vad.cpp`를 빌드합니다. 최초 실행 시 ONNX Runtime C++ 라이브러리를 `~/.cache/omrid-ort/`에 내려받습니다. (Windows에서는 실행하지 않아도 됩니다.)
 
 ### 5. 마이크·스피커 확인
 
