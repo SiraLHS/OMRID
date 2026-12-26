@@ -127,20 +127,19 @@ def _get_output_device() -> Optional[int]:
 def _resample_audio(audio: np.ndarray, orig_sr: int, target_sr: int) -> np.ndarray:
    """Resample audio using SciPy polyphase resampling when available.(SciPy를 사용할 수 있으면 Polyphase 방식으로 리샘플링)
     Fall back to linear interpolation when SciPy is unavailable.(SciPy를 사용할 수 없으면 선형 보간을 사용)"""
-    if orig_sr == target_sr or len(audio) == 0:
-        return np.ascontiguousarray(audio, dtype=np.float32)
-
-    if _scipy_resample_poly is not None:
+   if orig_sr == target_sr or len(audio) == 0: 
+       return np.ascontiguousarray(audio, dtype=np.float32)
+   if _scipy_resample_poly is not None:
         g = gcd(orig_sr, target_sr)
         up = target_sr // g
         down = orig_sr // g
         resampled = _scipy_resample_poly(audio, up, down)
         return np.ascontiguousarray(resampled, dtype=np.float32)
-
-    num_target_samples = int(round(len(audio) * float(target_sr) / float(orig_sr)))
-    x_orig = np.linspace(0, 1, len(audio), endpoint=False, dtype=np.float32)
-    x_target = np.linspace(0, 1, num_target_samples, endpoint=False, dtype=np.float32)
-    return np.ascontiguousarray(np.interp(x_target, x_orig, audio), dtype=np.float32)
+   
+   num_target_samples = int(round(len(audio) * float(target_sr) / float(orig_sr)))
+   x_orig = np.linspace(0, 1, len(audio), endpoint=False, dtype=np.float32)
+   x_target = np.linspace(0, 1, num_target_samples, endpoint=False, dtype=np.float32)
+   return np.ascontiguousarray(np.interp(x_target, x_orig, audio), dtype=np.float32)
 
 
 def _get_supported_samplerate(device: Optional[int], desired_sr: int = 44100) -> int:
