@@ -219,7 +219,7 @@ Press the microphone button again to stop speech input.
 OMRID/
 ├── main.py                              # Main controller and entry point
 ├── gui.py                               # Touchscreen user interface
-├── Silero_VAD.py                        # Voice activity detection
+├── Silero_VAD.py                        # Voice activity detection (Python wrapper)
 ├── transcribe_nano.py                   # Speech recognition
 ├── gemma.py                             # Text translation
 ├── supertonic_tts.py                    # Speech synthesis and playback
@@ -227,12 +227,15 @@ OMRID/
 └── models/
     ├── cohere-transcribe-2.0-nano/       # Speech recognition model
     ├── gemma-4-E2B-it-qat-q4_0-gguf/    # Translation model
-    └── supertonic-3/                    # Speech synthesis model
+    ├── supertonic-3/                    # Speech synthesis model
+    └── Silero_VAD.py/
+        ├── silero_vad.cpp               # C++ native Silero VAD module
+        └── build.sh                     # One-time build script for silero_vad.cpp
 ```
 
 - `main.py` connects the interface and model modules and controls the interpretation process.
 - `gui.py` provides language and voice selection, microphone controls, and the interpretation screen.
-- `Silero_VAD.py` uses Silero VAD to detect speech segments in microphone input.
+- `Silero_VAD.py` detects speech segments in microphone input by calling the native C++ module compiled from `models/Silero_VAD.py/silero_vad.cpp` via `build.sh`.
 - `transcribe_nano.py` uses Cohere Transcribe 2.0 Nano to convert detected speech into text.
 - `gemma.py` uses Gemma to translate the recognized text.
 - `supertonic_tts.py` uses Supertonic 3 to convert translated text into speech.
@@ -521,7 +524,7 @@ bash run.sh
 OMRID/
 ├── main.py                              # 메인 제어 및 실행 진입점
 ├── gui.py                               # 터치스크린 사용자 인터페이스
-├── Silero_VAD.py                        # 음성 구간 감지
+├── Silero_VAD.py                        # 음성 구간 감지 (Python 래퍼)
 ├── transcribe_nano.py                   # 음성 인식
 ├── gemma.py                             # 텍스트 번역
 ├── supertonic_tts.py                    # 음성 합성 및 재생
@@ -529,12 +532,15 @@ OMRID/
 └── models/
     ├── cohere-transcribe-2.0-nano/       # 음성 인식 모델
     ├── gemma-4-E2B-it-qat-q4_0-gguf/    # 번역 모델
-    └── supertonic-3/                    # 음성 합성 모델
+    ├── supertonic-3/                    # 음성 합성 모델
+    └── Silero_VAD.py/
+        ├── silero_vad.cpp               # C++ 네이티브 Silero VAD 모듈
+        └── build.sh                     # silero_vad.cpp 1회 빌드 스크립트
 ```
 
 - `main.py`는 인터페이스와 각 모델 모듈을 연결하고 통역 과정을 제어합니다.
 - `gui.py`는 언어·음성 선택 화면, 마이크 제어 및 통역 결과 화면을 제공합니다.
-- `Silero_VAD.py`는 Silero VAD를 이용해 마이크 입력에서 음성 구간을 감지합니다.
+- `Silero_VAD.py`는 `models/Silero_VAD.py/build.sh`로 `silero_vad.cpp`를 컴파일한 네이티브 C++ 모듈을 호출해 마이크 입력에서 음성 구간을 감지합니다.
 - `transcribe_nano.py`는 Cohere Transcribe 2.0 Nano를 이용해 감지된 음성을 텍스트로 변환합니다.
 - `gemma.py`는 Gemma를 이용해 인식된 텍스트를 번역합니다.
 - `supertonic_tts.py`는 Supertonic 3를 이용해 번역된 텍스트를 음성으로 변환합니다.
