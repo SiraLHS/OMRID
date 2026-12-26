@@ -23,5 +23,5 @@ hf download google/gemma-4-E2B-it-qat-q4_0-gguf \
 
 An internet connection is required for the download.(다운로드할 때는 인터넷 연결이 필요합니다.)
 　
-　
+
 The model file is approximately 3.35 GB.(모델 파일의 크기는 약 3.35GB입니다.)
