@@ -33,7 +33,7 @@ SUPPORTED_LANG_CODES: tuple[str, ...] = (
 DEFAULT_MODEL_ID = os.environ.get("OMRID_STT_MODEL_ID", "CohereLabs/cohere-transcribe-2.0-nano")
 DEFAULT_THREADS = int(os.environ.get("OMRID_ASR_THREADS", "4"))
 DEFAULT_TRANSCRIPT_MODE = os.environ.get("OMRID_STT_MODE", "clean")       # "clean" 또는 "verbatim"
-DEFAULT_QUANTIZE_MODE = os.environ.get("OMRID_STT_QUANTIZE", "bf16")      # "int8", "bf16", "none"
+DEFAULT_QUANTIZE_MODE = os.environ.get("OMRID_STT_QUANTIZE", "int8")      # "int8", "bf16", "none"
 DEFAULT_MAX_NEW_TOKENS = int(os.environ.get("OMRID_STT_MAX_TOKENS", "128"))
 
 # Unicode script patterns for language identification(언어 판별용 유니코드 문자 패턴)
