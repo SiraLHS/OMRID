@@ -1,6 +1,6 @@
 <div align="center">
   
-<img src="images/OMRID_logo.png" alt="OMRID device: front and side views" width="700">
+<img src="images/OMRID_logo.png" alt="OMRID device: front and side views" width="500">
 
 # Offline Multilingual Response & Interpretation Device
 **A Capstone Design Project**
