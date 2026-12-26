@@ -11,6 +11,7 @@
 <br>
 
 <img src="images/omrid-device.png" alt="OMRID device: front and side views" width="700">
+<img src="images/language-selection.png" alt="OMRID device: front and side views" width="700">
 
 
 </div>
