@@ -1,7 +1,7 @@
 <div align="center">
 
 # OMRID : Offline Multilingual Response & Interpretation Device
-**Offline Multilingual Response & Interpretation Device**
+**A Capstone Design Project**
 
 <img alt="Platform: Raspberry Pi 5" src="https://img.shields.io/badge/Platform-Raspberry%20Pi%205-A22846?style=flat-square"> <img alt="Operation: Offline" src="https://img.shields.io/badge/Operation-Offline-287D74?style=flat-square"> <img alt="Source code license: MIT" src="https://img.shields.io/badge/Source%20Code-MIT-52657A?style=flat-square">
 
