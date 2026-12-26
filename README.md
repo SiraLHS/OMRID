@@ -8,6 +8,11 @@
 
 [English](#english) &nbsp; | &nbsp; [한국어](#한국어)
 
+<br>
+
+<img src="omrid-device.png" alt="OMRID device: front and side views" width="700">
+
+
 </div>
 
 ---
