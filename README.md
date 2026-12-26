@@ -1,12 +1,30 @@
+<div align="center">
+
 # OMRID
 
 **Offline Multilingual Response & Interpretation Device**
 
-[English](#english) | [한국어](#한국어)
+<img alt="Platform: Raspberry Pi 5" src="https://img.shields.io/badge/Platform-Raspberry%20Pi%205-A22846?style=flat-square"> <img alt="Operation: Offline" src="https://img.shields.io/badge/Operation-Offline-287D74?style=flat-square"> <img alt="Source code license: MIT" src="https://img.shields.io/badge/Source%20Code-MIT-52657A?style=flat-square">
+
+[English](#english) &nbsp; | &nbsp; [한국어](#한국어)
+
+</div>
 
 ---
 
 # English
+
+### Contents
+
+| | |
+| --- | --- |
+| [1. Introduction](#1-introduction) | [6. Running and Using OMRID](#6-running-and-using-omrid) |
+| [2. Features](#2-features) | [7. Project Structure](#7-project-structure) |
+| [3. System Overview](#3-system-overview) | [8. Supported Languages and Notes](#8-supported-languages-and-notes) |
+| [4. Requirements and Environment](#4-requirements-and-environment) | [9. Evaluation and References](#9-evaluation-and-references) |
+| [5. Installation](#5-installation) | [10. Licenses and Attribution](#10-licenses-and-attribution) |
+
+---
 
 ## 1. Introduction
 
@@ -16,6 +34,8 @@ It recognizes the user's speech, translates it into the selected language, displ
 
 Once the required models and software have been prepared, the interpretation process can run locally without an internet connection.
 
+---
+
 ## 2. Features
 
 - **Consecutive interpretation:** Recognizes and translates spoken input, displays the original and translated text, and speaks the translation.
@@ -24,11 +44,13 @@ Once the required models and software have been prepared, the interpretation pro
 - **Voice selection:** Choose between the M4 male voice and F4 female voice for speech output.
 - **Offline operation:** Run locally without an internet connection after preparing the necessary models and software packages.
 
+---
+
 ## 3. System Overview
 
 OMRID processes speech in the following order:
 
-**Microphone → Silero VAD → Cohere Transcribe → Gemma → Supertonic → Speaker**
+> **Microphone → Silero VAD → Cohere Transcribe → Gemma → Supertonic → Speaker**
 
 1. **Microphone:** Captures the user's speech.
 2. **Silero VAD:** Detects speech segments in the audio input.
@@ -38,6 +60,8 @@ OMRID processes speech in the following order:
 6. **Speaker:** Plays the translated speech.
 
 The original and translated text are also displayed in the graphical interface.
+
+---
 
 ## 4. Requirements and Environment
 
@@ -63,13 +87,17 @@ The original and translated text are also displayed in the graphical interface.
 - BF16 can be selected as an alternative on memory-constrained devices. During the observed Windows run with BF16, the Python process used less than 3 GB of memory.
 - During a Raspberry Pi 5 run with BF16, approximately 6.0 GiB of physical memory usage was observed, including memory-mapped model files.
 
-These figures are observations from specific environments, not verified minimum requirements. Memory usage can vary depending on the system, settings, and measurement method.
+> [!NOTE]
+> These figures are observations from specific environments, not verified minimum requirements. Memory usage can vary depending on the system, settings, and measurement method.
 
 The required models and software packages must be prepared in advance for offline operation.
 
+---
+
 ## 5. Installation
 
-The following instructions are based on the Raspberry Pi environment described above. An internet connection is required to download the project, packages, and models. The installation procedure and pinned package versions have not yet been verified in a clean environment.
+> [!IMPORTANT]
+> The following instructions are based on the Raspberry Pi environment described above. An internet connection is required to download the project, packages, and models. The installation procedure and pinned package versions have not yet been verified in a clean environment.
 
 ### 1. Download the Project
 
@@ -135,6 +163,8 @@ To list the audio devices recognized by Python:
 python -m sounddevice
 ```
 
+---
+
 ## 6. Running and Using OMRID
 
 ### 1. Start the Program
@@ -170,6 +200,8 @@ Press the microphone button and speak in one of the selected languages. The reco
 
 Press the microphone button again to stop speech input.
 
+---
+
 ## 7. Project Structure
 
 ```text
@@ -196,6 +228,8 @@ OMRID/
 - `run.sh` starts the program and activates the project's `.venv` if it exists.
 - `models/` holds the downloaded model files. Refer to the README in each model folder for download instructions. The Silero VAD model is provided through the `silero-vad` Python package.
 
+---
+
 ## 8. Supported Languages and Notes
 
 ### Speech Recognition and Language Selection
@@ -217,6 +251,8 @@ The paper evaluated speech recognition and translation between Korean and Englis
 - OMRID performs consecutive interpretation after detecting speech; it is not a simultaneous interpretation system.
 - Speech recognition and translation quality can vary with pronunciation, background noise, and language combination.
 - The necessary models and packages must be prepared in advance for offline use.
+
+---
 
 ## 9. Evaluation and References
 
@@ -248,13 +284,19 @@ These results alone do not establish performance for other languages, three-lang
 - *Alice's Adventures in Wonderland*, Chapter 1
 - FLEURS speech dataset
 
+---
+
 ## 10. Licenses and Attribution
 
 ### OMRID Source Code
 
-The OMRID source code is provided under the MIT License. Third-party components may be subject to their own licenses.
+The OMRID source code is released under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-See the [LICENSE](LICENSE) file for the OMRID license.
+### Third-Party Code
+
+Parts of `supertonic_tts.py` are similar to the official Supertonic Python example. The Supertonic example code is released under the MIT License, separately from the Supertonic model.
+
+For the source and license notice, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Models
 
@@ -271,6 +313,18 @@ Please review the applicable license and terms before using each model.
 
 # 한국어
 
+### 목차
+
+| | |
+| --- | --- |
+| [1. 프로젝트 소개](#1-프로젝트-소개) | [6. 실행 및 사용 방법](#6-실행-및-사용-방법) |
+| [2. 주요 기능](#2-주요-기능) | [7. 프로젝트 구조](#7-프로젝트-구조) |
+| [3. 시스템 구성](#3-시스템-구성) | [8. 지원 언어와 주의 사항](#8-지원-언어와-주의-사항) |
+| [4. 준비물 및 실행 환경](#4-준비물-및-실행-환경) | [9. 성능 평가 및 참고 자료](#9-성능-평가-및-참고-자료) |
+| [5. 설치 방법](#5-설치-방법) | [10. 라이선스 및 출처](#10-라이선스-및-출처) |
+
+---
+
 ## 1. 프로젝트 소개
 
 OMRID(Offline Multilingual Response & Interpretation Device)는 Raspberry Pi 5를 기반으로 하는 오프라인 순차 통역 장치입니다.
@@ -278,6 +332,8 @@ OMRID(Offline Multilingual Response & Interpretation Device)는 Raspberry Pi 5�
 사용자의 음성을 인식하고 선택한 언어로 번역한 뒤, 원문과 번역문을 화면에 표시하고 번역 결과를 음성으로 출력합니다.
 
 필요한 모델과 소프트웨어를 미리 준비하면 인터넷 연결 없이 장치 내부에서 통역 과정을 수행할 수 있습니다.
+
+---
 
 ## 2. 주요 기능
 
@@ -287,11 +343,13 @@ OMRID(Offline Multilingual Response & Interpretation Device)는 Raspberry Pi 5�
 - **음성 선택:** 음성 출력에 사용할 M4 남성 음성과 F4 여성 음성을 선택할 수 있습니다.
 - **오프라인 동작:** 필요한 모델과 소프트웨어 패키지를 미리 준비하면 인터넷 연결 없이 장치 내부에서 동작합니다.
 
+---
+
 ## 3. 시스템 구성
 
 OMRID는 다음 순서로 음성을 처리합니다.
 
-**마이크 → Silero VAD → Cohere Transcribe → Gemma → Supertonic → 스피커**
+> **마이크 → Silero VAD → Cohere Transcribe → Gemma → Supertonic → 스피커**
 
 1. **마이크:** 사용자의 음성을 입력받습니다.
 2. **Silero VAD:** 입력된 오디오에서 음성 구간을 감지합니다.
@@ -301,6 +359,8 @@ OMRID는 다음 순서로 음성을 처리합니다.
 6. **스피커:** 번역된 음성을 출력합니다.
 
 원문과 번역문은 GUI 화면에도 표시됩니다.
+
+---
 
 ## 4. 준비물 및 실행 환경
 
@@ -326,13 +386,17 @@ OMRID는 다음 순서로 음성을 처리합니다.
 - 메모리가 제한된 기기에서는 BF16을 대안으로 선택할 수 있습니다. Windows에서 BF16으로 실행했을 때, 확인한 작동 기간 동안 Python 프로세스의 메모리 사용량은 3GB 미만이었습니다.
 - Raspberry Pi 5에서 BF16으로 실행했을 때는 mmap 모델 파일을 포함해 약 6.0 GiB의 물리 메모리 사용이 관찰되었습니다.
 
-위 수치는 특정 환경에서의 관찰값이며, 검증된 최소 요구 사양은 아닙니다. 메모리 사용량은 시스템, 실행 설정, 측정 방식에 따라 달라질 수 있습니다.
+> [!NOTE]
+> 위 수치는 특정 환경에서의 관찰값이며, 검증된 최소 요구 사양은 아닙니다. 메모리 사용량은 시스템, 실행 설정, 측정 방식에 따라 달라질 수 있습니다.
 
 오프라인으로 실행하려면 필요한 모델과 소프트웨어 패키지를 미리 준비해야 합니다.
 
+---
+
 ## 5. 설치 방법
 
-다음은 앞에서 소개한 Raspberry Pi 환경을 기준으로 한 설치 순서입니다. 프로젝트, 패키지, 모델을 다운로드할 때는 인터넷 연결이 필요합니다. 설치 절차와 아래의 고정 패키지 버전은 새 환경에서 아직 검증되지 않았습니다.
+> [!IMPORTANT]
+> 다음은 앞에서 소개한 Raspberry Pi 환경을 기준으로 한 설치 순서입니다. 프로젝트, 패키지, 모델을 다운로드할 때는 인터넷 연결이 필요합니다. 설치 절차와 아래의 고정 패키지 버전은 새 환경에서 아직 검증되지 않았습니다.
 
 ### 1. 프로젝트 다운로드
 
@@ -398,6 +462,8 @@ Python에서 인식한 오디오 장치 목록은 다음 명령어로 확인할 
 python -m sounddevice
 ```
 
+---
+
 ## 6. 실행 및 사용 방법
 
 ### 1. 프로그램 실행
@@ -433,6 +499,8 @@ bash run.sh
 
 마이크 버튼을 다시 누르면 음성 입력이 중지됩니다.
 
+---
+
 ## 7. 프로젝트 구조
 
 ```text
@@ -459,6 +527,8 @@ OMRID/
 - `run.sh`는 프로그램을 실행하며, 프로젝트 폴더에 `.venv`가 있으면 자동으로 활성화합니다.
 - `models/`는 다운로드한 모델 파일을 두는 폴더입니다. 각 모델 폴더의 README에서 다운로드 방법을 확인할 수 있습니다. Silero VAD 모델은 `silero-vad` Python 패키지를 통해 제공됩니다.
 
+---
+
 ## 8. 지원 언어와 주의 사항
 
 ### 음성 인식 및 언어 선택
@@ -480,6 +550,8 @@ Cohere Transcribe 2.0 Nano는 다음 14개 언어를 지원합니다. OMRID 화�
 - OMRID는 발화가 감지된 후 처리하는 순차 통역 방식이며, 동시통역 방식은 아닙니다.
 - 화자의 발음, 주변 소음, 언어 조합에 따라 음성 인식과 번역 품질이 달라질 수 있습니다.
 - 오프라인으로 사용하려면 필요한 모델과 패키지를 미리 준비해야 합니다.
+
+---
 
 ## 9. 성능 평가 및 참고 자료
 
@@ -511,13 +583,19 @@ CER은 음성 인식 오류를 나타내며 낮을수록 좋습니다. LaBSE는 
 - 『이상한 나라의 앨리스』 1장
 - FLEURS 음성 데이터셋
 
+---
+
 ## 10. 라이선스 및 출처
 
 ### OMRID 소스 코드
 
-OMRID 소스 코드는 MIT 라이선스로 제공합니다. 외부 구성요소에는 각각의 라이선스가 적용될 수 있습니다.
+OMRID 소스 코드는 MIT 라이선스로 공개합니다. 자세한 내용은 [LICENSE](LICENSE) 파일을 참고하세요.
 
-OMRID 라이선스는 [LICENSE](LICENSE) 파일을 참고하세요.
+### 외부 코드
+
+`supertonic_tts.py`의 일부는 Supertonic 공식 Python 예제와 유사합니다. Supertonic 예제 코드는 모델과 별도로 MIT 라이선스로 제공됩니다.
+
+출처와 라이선스 표시는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참고하세요.
 
 ### 사용 모델
 
